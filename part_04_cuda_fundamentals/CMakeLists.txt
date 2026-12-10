@@ -1,0 +1,2 @@
+add_library(cuda_compile_check OBJECT cuda_compile_check.cu)
+set_target_properties(cuda_compile_check PROPERTIES CUDA_STANDARD 20 CUDA_STANDARD_REQUIRED ON)
