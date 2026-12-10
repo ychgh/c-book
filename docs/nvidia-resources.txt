@@ -1,0 +1,20 @@
+NVIDIA learning and profiling map
+================================
+
+CUDA programming model, language, and APIs:
+https://docs.nvidia.com/cuda/cuda-programming-guide/
+
+Performance practices, memory access, and optimization:
+https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/
+
+Accelerated computing learning paths:
+https://www.nvidia.com/en-us/training/learning-paths/accelerated-computing/
+
+Nsight Systems for system-wide CPU/GPU timelines:
+https://docs.nvidia.com/nsight-systems/
+
+Nsight Compute for kernel-level analysis:
+https://docs.nvidia.com/nsight-compute/
+
+Workflow: establish a correct, tested baseline, inspect the system timeline,
+profile a representative kernel, make one change, and re-run tests and profiles.

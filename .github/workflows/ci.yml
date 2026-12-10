@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cpp: [20, 23]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Configure
+        run: cmake -S . -B build -DBOOK_ENABLE_CUDA=OFF -DBOOK_ENABLE_SANITIZERS=ON -DCMAKE_CXX_STANDARD=${{ matrix.cpp }}
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  cuda:
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.6.3-devel-ubuntu24.04
+    steps:
+      - name: Install build tools
+        run: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential cmake git
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Configure with CUDA required
+        run: cmake -S . -B build -DBOOK_REQUIRE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75
+      - name: Compile CUDA and host examples
+        run: cmake --build build --parallel
+      - name: Run host tests
+        run: ctest --test-dir build --output-on-failure
